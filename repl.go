@@ -12,6 +12,7 @@ import (
 
 type Config struct {
 	Client   pokemon.Client
+	Pokedex  pokemon.Pokedex
 	Next     *string
 	Previous *string
 }
@@ -51,6 +52,11 @@ func registerCommands() {
 			description: "Displays a list of all Pokemon located at specified location",
 			callback:    commandExplore,
 		},
+		"catch": {
+			name:        "catch",
+			description: "Attempts to catch a Pokemon",
+			callback:    commandCatch,
+		},
 	}
 }
 
@@ -66,8 +72,13 @@ func cleanInput(text string) []string {
 
 func startRepl() {
 	registerCommands()
-	config := Config{}
-	config.Client = pokemon.NewClient(5 * time.Second)
+	config := Config{
+		Client: pokemon.NewClient(5 * time.Second),
+		Pokedex: pokemon.Pokedex{
+			Pokemon: make(map[string]pokemon.Pokemon),
+		},
+	}
+
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
