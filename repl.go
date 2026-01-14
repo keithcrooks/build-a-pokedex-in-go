@@ -57,6 +57,11 @@ func registerCommands() {
 			description: "Attempts to catch a Pokemon",
 			callback:    commandCatch,
 		},
+		"inspect": {
+			name:        "inspect",
+			description: "Displays information about a Pokemon if data exists in your Pokedex",
+			callback:    commandInspect,
+		},
 	}
 }
 
