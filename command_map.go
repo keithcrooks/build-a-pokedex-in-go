@@ -5,11 +5,11 @@ import (
 	"fmt"
 )
 
-func commandMap(config *Config) error {
+func commandMap(config *Config, args ...string) error {
 	return listLocations(config, config.Next)
 }
 
-func commandMapBack(config *Config) error {
+func commandMapBack(config *Config, args ...string) error {
 	if config.Previous == nil {
 		return errors.New("You are on the first page")
 	}

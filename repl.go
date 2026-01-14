@@ -19,7 +19,7 @@ type Config struct {
 type CliCommand struct {
 	name        string
 	description string
-	callback    func(*Config) error
+	callback    func(*Config, ...string) error
 }
 
 var cliCommands map[string]*CliCommand
@@ -68,14 +68,21 @@ func startRepl() {
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
-		input := scanner.Text()
-		command, ok := cliCommands[input]
+		input := cleanInput(scanner.Text())
+
+		commandName := input[0]
+		command, ok := cliCommands[commandName]
 		if !ok {
 			fmt.Println("Unknown command")
 			continue
 		}
 
-		if err := command.callback(&config); err != nil {
+		var args []string
+		if len(input) > 1 {
+			args = input[1:]
+		}
+
+		if err := command.callback(&config, args...); err != nil {
 			fmt.Println(err)
 		}
 	}
