@@ -13,12 +13,12 @@ func commandCatch(config *Config, args ...string) error {
 
 	name := args[0]
 
-	fmt.Printf("Throwing a Pokeball at %s...\n", name)
-
 	pokemon, err := config.Client.GetPokemon(name)
 	if err != nil {
 		return err
 	}
+
+	fmt.Printf("Throwing a Pokeball at %s...\n", name)
 
 	chance := getChance(pokemon.BaseExperience)
 	roll := rand.Intn(100)

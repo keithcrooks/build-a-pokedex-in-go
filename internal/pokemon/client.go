@@ -1,6 +1,7 @@
 package pokemon
 
 import (
+	"errors"
 	"io"
 	"net/http"
 	"time"
@@ -25,6 +26,10 @@ func (c *Client) Get(url string) ([]byte, error) {
 		return nil, err
 	}
 	defer res.Body.Close()
+
+	if res.StatusCode != 200 {
+		return nil, errors.New("That Pokemon does not exist!")
+	}
 
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
