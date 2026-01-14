@@ -62,6 +62,11 @@ func registerCommands() {
 			description: "Displays information about a Pokemon if data exists in your Pokedex",
 			callback:    commandInspect,
 		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "Displays a list of all Pokemon in your Pokedex",
+			callback:    commandPokedex,
+		},
 	}
 }
 
