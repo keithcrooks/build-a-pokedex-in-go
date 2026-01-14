@@ -46,6 +46,11 @@ func registerCommands() {
 			description: "Displays the names of the previous 20 location areas in the Pokemon world",
 			callback:    commandMapBack,
 		},
+		"explore": {
+			name:        "explore",
+			description: "Displays a list of all Pokemon located at specified location",
+			callback:    commandExplore,
+		},
 	}
 }
 
