@@ -15,15 +15,6 @@ type LocationAreas struct {
 	Results  []Location `json:"results"`
 }
 
-type Pokemon struct {
-	Name string `json:"name"`
-	URL  string `json:"url"`
-}
-
-type PokemonEncounters struct {
-	Pokemon Pokemon `json:"pokemon"`
-}
-
 type LocationArea struct {
 	ID                int                 `json:"id"`
 	Name              string              `json:"name"`
